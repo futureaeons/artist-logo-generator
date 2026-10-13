@@ -38,27 +38,85 @@
   --state-danger: #e74c3c;
 }
 
-[data-theme="light"] {
+/* Aliases used by editor.css / lightbox.css */
+:root {
+  --accent: var(--base-accent);
+  --muted: color-mix(in srgb, var(--base-text) 55%, transparent);
+  --border-color: var(--base-border);
+  --kel-gilt: #c79a2e;
+}
+
+/* ---- Theme: Plex (default) = :root above (dark); light variant below ---- */
+[data-theme="plex"][data-mode="light"] {
   --base-bg: #ffffff;
   --base-text: #2c3e50;
   --base-border: #e0e0e0;
 
   --sidebar-bg: #f5f7fa;
-  --sidebar-text: var(--base-text);
   --sidebar-border: #dcdfe3;
   --sidebar-hover-bg: #e5e9f0;
 
   --editor-bg: #ffffff;
-  --editor-text: var(--base-text);
-  --editor-border: var(--base-border);
-
   --controls-bg: #f5f7fa;
-  --controls-border: var(--base-border);
-  --controls-text: var(--base-text);
-
-  --btn-primary-bg: var(--base-accent);
-  --btn-primary-text: #ffffff;
 }
+
+/* ---- Theme: Kelmscott (Morris pigments: navy, cream, gilt, madder) ---- */
+/* Dark: vellum-at-night. Gilt is a text colour only on navy. */
+[data-theme="kelmscott"] {
+  --font-sans: "EB Garamond", Garamond, Georgia, serif;
+
+  --base-bg: #141a2e;
+  --base-text: #efe4c8;
+  --base-border: #8a7240;
+  --base-accent: #c79a2e;
+
+  --sidebar-bg: #1b2340;
+  --sidebar-border: #8a7240;
+  --sidebar-hover-bg: #2b3a67;
+
+  --editor-bg: #141a2e;
+  --controls-bg: #1b2340;
+
+  --btn-primary-bg: #c79a2e;
+  --btn-primary-text: #141a2e;
+  --btn-secondary-bg: #9fb0e0;
+  --btn-secondary-text: #141a2e;
+  --btn-danger-bg: #d86a5e;
+  --btn-danger-text: #141a2e;
+
+  --state-success: #93b57c;
+  --state-warning: #d9b25a;
+  --state-danger: #d86a5e;
+}
+
+/* Light: vellum. Madder accent (gilt fails contrast on cream). */
+[data-theme="kelmscott"][data-mode="light"] {
+  --base-bg: #f3ead3;
+  --base-text: #1f2a44;
+  --base-border: #b89c6a;
+  --base-accent: #9e2b25;
+
+  --sidebar-bg: #ebdfc0;
+  --sidebar-border: #b89c6a;
+  --sidebar-hover-bg: #e0d2ab;
+
+  --editor-bg: #f3ead3;
+  --controls-bg: #ebdfc0;
+
+  --btn-primary-bg: #9e2b25;
+  --btn-primary-text: #f3ead3;
+  --btn-secondary-bg: #2b3a67;
+  --btn-secondary-text: #f3ead3;
+  --btn-danger-bg: #9e2b25;
+  --btn-danger-text: #f3ead3;
+
+  --state-success: #4f6e3e;
+  --state-warning: #7a5f24;
+  --state-danger: #9e2b25;
+}
+
+[data-theme="kelmscott"] body { font-size: 1.06em; }
+[data-theme="kelmscott"] :focus-visible { outline: 2px solid var(--kel-gilt); outline-offset: 2px; }
 
 body {
   font-family: var(--font-sans);
@@ -77,10 +135,22 @@ body {
   position: fixed;
   top: 20px;
   right: 20px;
-  cursor: pointer;
-  font-size: 1.5em;
+  display: flex;
+  align-items: center;
+  gap: 8px;
   z-index: 1001;
 }
+#theme-switcher select {
+  background: var(--controls-bg);
+  color: var(--base-text);
+  border: 1px solid var(--base-border);
+  border-radius: 6px;
+  padding: 4px 6px;
+  font: inherit;
+  font-size: 0.85em;
+  cursor: pointer;
+}
+#theme-mode { cursor: pointer; font-size: 1.5em; line-height: 1; user-select: none; }
 
 .main-container {
   display: flex;

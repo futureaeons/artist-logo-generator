@@ -61,15 +61,23 @@ document.addEventListener("DOMContentLoaded", () => {
 });
 
 function initTheme() {
-    const themeSwitcher = document.getElementById('theme-switcher');
-    const savedTheme = localStorage.getItem('theme') || 'dark';
-    document.body.setAttribute('data-theme', savedTheme);
+    const root = document.documentElement;
+    const palette = document.getElementById('theme-palette');
+    const modeBtn = document.getElementById('theme-mode');
+    palette.value = root.getAttribute('data-theme');
 
-    themeSwitcher.addEventListener('click', () => {
-        let currentTheme = document.body.getAttribute('data-theme');
-        const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
-        document.body.setAttribute('data-theme', newTheme);
-        localStorage.setItem('theme', newTheme);
+    palette.addEventListener('change', () => {
+        root.setAttribute('data-theme', palette.value);
+        localStorage.setItem('theme-palette', palette.value);
+    });
+    const toggleMode = () => {
+        const next = root.getAttribute('data-mode') === 'dark' ? 'light' : 'dark';
+        root.setAttribute('data-mode', next);
+        localStorage.setItem('theme-mode', next);
+    };
+    modeBtn.addEventListener('click', toggleMode);
+    modeBtn.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggleMode(); }
     });
 }
 

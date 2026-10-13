@@ -4,9 +4,18 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Artist Logo Generator</title>
+    <script>
+      (function () {
+        var t = localStorage.getItem('theme-palette') || 'plex';
+        var m = localStorage.getItem('theme-mode') || localStorage.getItem('theme') || 'dark';
+        var d = document.documentElement;
+        d.setAttribute('data-theme', t === 'kelmscott' ? 'kelmscott' : 'plex');
+        d.setAttribute('data-mode', m === 'light' ? 'light' : 'dark');
+      })();
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=EB+Garamond:wght@400;600;700&display=swap" rel="stylesheet">
     {# Browser-side font specimens for the text-logo picker (display only; rendering uses the server-downloaded TTFs). #}
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?{% for font in fonts %}family={{ font|urlencode }}&amp;{% endfor %}display=swap">
     <link rel="stylesheet" href="{{ url_for('static', filename='css/base.css') }}">
@@ -15,7 +24,13 @@
     <link rel="stylesheet" href="{{ url_for('static', filename='css/controls.css') }}">
 </head>
 <body>
-    <div id="theme-switcher">🌗</div>
+    <div id="theme-switcher">
+        <select id="theme-palette" aria-label="Theme">
+            <option value="plex">Plex</option>
+            <option value="kelmscott">Kelmscott</option>
+        </select>
+        <span id="theme-mode" role="button" tabindex="0" aria-label="Toggle light/dark" title="Toggle light/dark">🌗</span>
+    </div>
     <div id="mobile-menu-overlay" class="hidden"></div>
     <div id="toast">✅ Action Successful</div>
     <div id="bulk-progress" class="hidden">
