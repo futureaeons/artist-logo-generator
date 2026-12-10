@@ -17,6 +17,22 @@ app = Flask(__name__)
 # (15 MB image ~= 20 MB base64), so leave headroom above v.MAX_UPLOAD_BYTES.
 app.config['MAX_CONTENT_LENGTH'] = 25 * 1024 * 1024
 
+# Cache-busting: append the file's mtime to static URLs so a normal reload picks up new JS/CSS
+# (mobile browsers otherwise keep stale copies), and make the HTML itself revalidate.
+@app.url_defaults
+def _static_version(endpoint, values):
+    if endpoint == 'static' and 'filename' in values:
+        try:
+            values['v'] = int(os.path.getmtime(os.path.join(app.static_folder, values['filename'])))
+        except OSError:
+            pass
+
+@app.after_request
+def _html_no_cache(resp):
+    if resp.mimetype == 'text/html':
+        resp.headers['Cache-Control'] = 'no-cache'
+    return resp
+
 limiter = Limiter(
     app=app,
     key_func=get_remote_address,
