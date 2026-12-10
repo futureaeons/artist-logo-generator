@@ -596,6 +596,7 @@ async function loadArtist(key, name) {
   // Fetch Fanart Options
   const res = await fetch(`/get_options/${key}`);
   const data = await res.json();
+  if (currentKey !== key) return; // superseded by a newer artist selection
   fanartLogos = data.logos;
   fanartPage = 1;
   renderFanartPage();
@@ -618,15 +619,18 @@ async function loadArtist(key, name) {
     maBtn.style.cursor = '';
   }
   setMABtnUnavailable();
+  if (maBtn) maBtn.classList.add('loading');
   fetch(`/get_metal_archives/${key}`)
     .then(r => r.json())
     .then(d => {
+      if (currentKey !== key) return; // stale response
       maLogos = d.logos || [];
       maPage = 1;
       renderMAPage();
       if (maLogos.length > 0) setMABtnAvailable(); else setMABtnUnavailable();
     })
-    .catch(() => setMABtnUnavailable());
+    .catch(() => { if (currentKey === key) setMABtnUnavailable(); })
+    .finally(() => { if (maBtn && currentKey === key) maBtn.classList.remove('loading'); });
 
   // Fetch TheAudioDB images asynchronously
   tadbLogos = [];
@@ -646,15 +650,18 @@ async function loadArtist(key, name) {
     tadbBtn.style.cursor = '';
   }
   setTADBBtnUnavailable();
+  if (tadbBtn) tadbBtn.classList.add('loading');
   fetch(`/get_theaudiodb/${key}`)
     .then(r => r.json())
     .then(d => {
+      if (currentKey !== key) return; // stale response
       tadbLogos = d.logos || [];
       tadbPage = 1;
       renderTADBPage();
       if (tadbLogos.length > 0) setTADBBtnAvailable(); else setTADBBtnUnavailable();
     })
-    .catch(() => setTADBBtnUnavailable());
+    .catch(() => { if (currentKey === key) setTADBBtnUnavailable(); })
+    .finally(() => { if (tadbBtn && currentKey === key) tadbBtn.classList.remove('loading'); });
 
   // Close sidebar on mobile after selection
     if (window.innerWidth <= 800) {

@@ -91,6 +91,25 @@
     border-color: var(--base-accent);
 }
 
+/* Lookup-in-progress spinner on provider buttons */
+.section-btn.loading { opacity: 0.6 !important; }
+.section-btn.loading::after {
+    content: "";
+    display: inline-block;
+    width: 0.8em;
+    height: 0.8em;
+    margin-left: 0.6em;
+    vertical-align: -0.1em;
+    border: 2px solid currentColor;
+    border-right-color: transparent;
+    border-radius: 50%;
+    animation: btn-spin 0.7s linear infinite;
+}
+@keyframes btn-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) {
+    .section-btn.loading::after { animation-duration: 2s; }
+}
+
 /* Mobile sidebar / hamburger behaviour */
 @media (max-width: 900px) {
     #menu-toggle { display: inline-block; }
