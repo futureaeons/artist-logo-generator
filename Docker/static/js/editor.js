@@ -592,6 +592,7 @@ async function loadArtist(key, name) {
     btn.classList.toggle('active',
       onclick.includes("toggleExclusive('fanart-controls')") || onclick.includes('toggleExclusive("fanart-controls")'));
   });
+  syncWorkspace();
 
   // Fetch Fanart Options
   const res = await fetch(`/get_options/${key}`);
@@ -909,6 +910,13 @@ function toggleSection(sectionId) {
 
 const EXCLUSIVE_PANELS = ['fanart-controls', 'metal-archives-controls', 'tadb-controls', 'controls-panel'];
 
+// Shared tools (incl. the save button) stay visible unless the Text Generator is open (it has its own save).
+function syncWorkspace() {
+  const ws = document.getElementById('image-workspace');
+  const tp = document.getElementById('controls-panel');
+  if (ws && tp) ws.classList.toggle('text-mode', tp.style.display !== 'none' && !tp.classList.contains('hidden'));
+}
+
 function toggleExclusive(sectionId) {
   const section = document.getElementById(sectionId);
   if (section.classList.contains('hidden')) {
@@ -939,6 +947,7 @@ function toggleExclusive(sectionId) {
         btn.classList.remove('active');
     });
   }
+  syncWorkspace();
 }
 
 function toggleZoom(checkbox) {

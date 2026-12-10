@@ -110,7 +110,7 @@ select, input[type="number"] { background: var(--base-bg); color: var(--base-tex
 
 /* Image workspace: shared tools (left) + provider image grid (right) */
 #image-workspace { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; align-items: start; }
-#image-workspace:not(:has(> .provider-panel:not(.hidden))) { display: none; }
+#image-workspace.text-mode { display: none; }
 #image-workspace > .shared-tools { grid-column: 1; grid-row: 2; }
 #image-workspace > .provider-panel { grid-column: 1; grid-row: 1; margin: 0; padding: 18px; display: flex; flex-direction: column; gap: 12px; }
 .provider-panel .pagination-controls { margin-bottom: 8px; display: flex; justify-content: center; align-items: center; gap: 8px; }
