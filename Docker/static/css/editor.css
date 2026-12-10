@@ -281,6 +281,12 @@ button:hover { opacity: 0.9; transform: translateY(-1px); box-shadow: 0 4px 10px
   .logo-grid { gap: 8px; }
 }
 
+/* ---- Below desktop the tools sit under the (long) logo grid: float the save button so it's always reachable ---- */
+@media (max-width: 1099px) {
+  .save-btn { position: fixed; right: 16px; bottom: 16px; width: auto; z-index: 900; padding: 12px 22px; box-shadow: 0 4px 14px rgba(0,0,0,0.45); }
+  #editor { padding-bottom: 80px; }
+}
+
 /* ---- Narrow: stack tool columns ---- */
 @media (max-width: 700px) {
   .tools-cols { grid-template-columns: 1fr; }
